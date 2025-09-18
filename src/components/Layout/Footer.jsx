@@ -1,25 +1,10 @@
-// import React from 'react'
-
-// export const Footer = () => {
-//   return (
-//     // <footer style={{ backgroundColor: '#eee', padding: '1rem', textAlign: 'center' }}>
-//     //   <p>© 2025 My Website</p>
-//     // </footer>
-//     <footer className='3xl:bg-gray-800 xl:text-white p-4 text-center'>
-//       <p className='3xl:bg-gray-800 xl:text-white p-4 text-center'>© 2025 My Website</p>
-//     </footer>
-//   )
-// }
-
-
+// src/components/Layout/Footer.jsx
 import React from "react";
 
-function Footer() {
+export default function Footer() {
   return (
-    <footer className="footer">
-      <p>© 2025 My Blog. All rights reserved.</p>
+    <footer className="p-4 bg-gray-800 w-full h-20 flex justify-center items-center text-white text-center">
+      <p>&copy; {new Date().getFullYear()} My Blog. All rights reserved.</p>
     </footer>
   );
 }
-
-export default Footer;
