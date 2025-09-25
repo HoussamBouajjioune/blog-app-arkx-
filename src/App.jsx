@@ -5,14 +5,22 @@ import MainContent from "./components/Layout/MainContent";
 import Footer from "./components/Layout/Footer";
 import LoginForm from "./components/auth/LoginForm";
 import SignupForm from "./components/auth/SignupForm";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import Home from "./pages/Home";
+import Login from "./pages/Login";
+import Signup from "./pages/Signup";
+import NewPostForm from "./pages/NewPostForm";
 
 function App() {
   // Props data
-  const blogTitle = "Ibrahim's Tech Blog";
+  const blogTitle = "Tech Blog";
   const navLinks = [
     { label: "Home", url: "/" },
-    { label: "About", url: "/about" },
-    { label: "Contact", url: "/contact" },
+    // Show 'New Post' only if user is logged in
+    { label: "New Post", url: "/new-post" },
+    // Authentication links are handled separately in Header
+    // { label: "Login", url: "/login" },
+    // { label: "Sign Up", url: "/signup" },
   ];
 
   const [posts, setPosts] = useState([
@@ -63,16 +71,22 @@ function App() {
 
 
   // auth state
-  const [user, setUser] = useState(null); // null = not logged in
+  const [user, setUser] = useState({ name: "houssam" }); // null = not logged in
+  // const [user, setUser] = useState(null); // null = not logged in
+
   const [showLogin, setShowLogin] = useState(true); // toggle login/signup
 
   const handleLogout = () => setUser(null);
+
+
+  const addPost = (newPost) => setPosts([newPost, ...posts]);
+
 
   return (
     // <div className="min-h-screen flex flex-col">
     <>
 
-      {!user ? (
+      {/* {!user ? (
         showLogin ? (
           <LoginForm
             setUser={setUser}
@@ -95,7 +109,29 @@ function App() {
           <MainContent posts={posts} setPosts={setPosts} />
           <Footer />
         </>
+      )} */}
+
+      {user && (
+        <Header
+          title={blogTitle}
+          links={navLinks}
+          isLoggedIn={!!user}
+          bgColor="#f0f8ff"
+          onLogout={handleLogout}
+        />
       )}
+
+      <Routes>
+        <Route path="/" element={<Home posts={posts} />} />
+        <Route path="/login" element={!user ? <Login setUser={setUser} /> : <Navigate to="/" />} />
+        <Route path="/signup" element={!user ? <Signup setUser={setUser} /> : <Navigate to="/" />} />
+        <Route path="/new-post" element={user ? <NewPostForm addPost={addPost} /> : <Navigate to="/login" />} />
+        {/* Optional: handle unknown routes */}
+        <Route path="*" element={<Navigate to="/" />} />
+      </Routes>
+      {user && <Footer />}
+
+
     </>
 
 
