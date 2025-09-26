@@ -10,6 +10,8 @@ import Home from "./pages/Home";
 import Login from "./pages/Login";
 import Signup from "./pages/Signup";
 import NewPostForm from "./pages/NewPostForm";
+import { useTheme } from "./context/ThemeContext"; // <-- use theme
+
 
 function App() {
   // Props data
@@ -82,6 +84,11 @@ function App() {
   const addPost = (newPost) => setPosts([newPost, ...posts]);
 
 
+
+  const { theme } = useTheme(); // get theme from context
+
+
+
   return (
     // <div className="min-h-screen flex flex-col">
     <>
@@ -120,22 +127,22 @@ function App() {
           onLogout={handleLogout}
         />
       )}
+      <div style={{ backgroundColor: theme.backgroundColor, color: theme.color, minHeight: "100vh" }}>
 
-      <Routes>
-        <Route path="/" element={<Home posts={posts} />} />
-        <Route path="/login" element={!user ? <Login setUser={setUser} /> : <Navigate to="/" />} />
-        <Route path="/signup" element={!user ? <Signup setUser={setUser} /> : <Navigate to="/" />} />
-        <Route path="/new-post" element={user ? <NewPostForm addPost={addPost} /> : <Navigate to="/login" />} />
-        {/* Optional: handle unknown routes */}
-        <Route path="*" element={<Navigate to="/" />} />
-      </Routes>
+        <Routes>
+          <Route path="/" element={<Home posts={posts} />} />
+          <Route path="/login" element={!user ? <Login setUser={setUser} /> : <Navigate to="/" />} />
+          <Route path="/signup" element={!user ? <Signup setUser={setUser} /> : <Navigate to="/" />} />
+          <Route path="/new-post" element={user ? <NewPostForm addPost={addPost} /> : <Navigate to="/login" />} />
+          {/* Optional: handle unknown routes */}
+          <Route path="*" element={<Navigate to="/" />} />
+        </Routes>
+      </div >
       {user && <Footer />}
-
 
     </>
 
 
-    // </div>
   );
 }
 
